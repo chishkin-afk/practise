@@ -1,4 +1,4 @@
-FROM mlocati/php-extension-installer:2.4 AS php-extension-installer
+FROM mlocati/php-extension-installer:2.13 AS php-extension-installer
 
 FROM php:8.4-fpm
 
