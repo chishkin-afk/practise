@@ -33,34 +33,6 @@ export const useApiStore = defineStore(
      */
     const authHeaders = (): HeadersInit => buildAuthHeaders(tokenJWT.value)
 
-    // Health check
-    const checkHealth = async (): Promise<{
-      status: string
-      backend: string
-      timestamp: number
-    }> => {
-      try {
-        return await $api('/api/health', {
-          headers: authHeaders()
-        })
-      } catch {
-        throw new Error('Backend health check failed')
-      }
-    }
-
-    // API
-    const getEnum = async (): Promise<string[]> => {
-      return await $api('/api/enum', {
-        headers: authHeaders()
-      })
-    }
-
-    const getList = async (): Promise<string[]> => {
-      return await $api('/api/list', {
-        headers: authHeaders()
-      })
-    }
-
     const lookupPhone = async (phone: string): Promise<PhoneInfo> => {
       try {
         return await $api('/api/phone/lookup', { method: 'POST', headers: authHeaders(), body: { phone } })
@@ -76,18 +48,6 @@ export const useApiStore = defineStore(
       return await $api('/api/install', {
         method: 'POST',
         body: JSON.stringify(data),
-      })
-    }
-
-    const telemetryTest = async (): Promise<{
-      status: string
-      fired_events: string[]
-      fired_count: number
-      session_id: string
-      portal_domain: string
-    }> => {
-      return await $api('/api/telemetry/test', {
-        headers: authHeaders()
       })
     }
 
@@ -111,7 +71,6 @@ export const useApiStore = defineStore(
       const authData = $b24.auth.getAuthData() || await $b24.auth.refreshAuth()
 
       const user = useUserStore()
-      const appSettings = useAppSettingsStore()
 
       const response = await getToken({
         DOMAIN: withoutTrailingSlash(authData.domain).replace('https://', '').replace('http://', ''),
@@ -123,8 +82,7 @@ export const useApiStore = defineStore(
         REFRESH_ID: authData.refresh_token,
         REFRESH_TOKEN: authData.refresh_token,
         member_id: authData.member_id,
-        user_id: user.id,
-        status: appSettings.status
+        user_id: user.id
       })
 
       tokenJWT.value = response.token
@@ -133,13 +91,9 @@ export const useApiStore = defineStore(
     return {
       tokenJWT,
       isInitTokenJWT,
-      checkHealth,
       init,
-      getEnum,
-      getList,
       lookupPhone,
       postInstall,
-      telemetryTest,
     }
   }
 )

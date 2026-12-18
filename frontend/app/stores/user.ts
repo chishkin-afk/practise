@@ -1,5 +1,5 @@
 /**
- * Some info about User
+ * Profile of the current Bitrix24 employee
  * @memo not save to settings
  */
 export const useUserStore = defineStore(

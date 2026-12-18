@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "Start",
-      "settings": "Einstellungen"
-    },
     "search": {
       "goTo": "Gehe zu"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Anwendungstest"
-      },
-      "menu": {
-        "main": "Öffnen"
-      },
-      "message": {
-        "title": "Hallo!",
-        "line1": "Lassen Sie uns die Anwendung in Bitrix24 testen."
-      },
-      "action": {
-        "telemetry_test": "Telemetrie-Test"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Telemetrie-Test"
-      },
-      "title": "Telemetrie-Test",
-      "description": "Visuelle Prüfung aller Telemetriekanäle: Backend-Ereignisse, Frontend-Ereignisse, Bitrix24-API-Aufrufe.",
-      "section": {
-        "backend": "Backend-Ereignisse (PHP)",
-        "backend_desc": "Klicken Sie auf die Schaltfläche — das PHP-Backend sendet 7 verschiedene Ereignisse an den OTel Collector.",
-        "frontend": "Frontend-Ereignisse",
-        "frontend_desc": "Jede Schaltfläche / jedes Feld / jedes Formular sendet das entsprechende Ereignis über useTelemetry.",
-        "b24api": "Bitrix24-API-Aufrufe",
-        "b24api_desc": "Direkte JS-SDK-Aufrufe mit b24_api_call-Tracking."
-      },
-      "action": {
-        "run_backend": "Backend-Ereignisse auslösen",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (weich)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Zurück"
-      },
-      "label": {
-        "select": "Auswahl (ui_select_change)",
-        "form_field": "Formularfeld",
-        "form_placeholder": "Testwert"
-      },
-      "status": {
-        "idle": "Bereit",
-        "ok": "✓ Gesendet",
-        "error": "✗ Fehler",
-        "result": "Ergebnis"
-      },
-      "result": {
-        "backend_fired": "{count} Ereignisse gesendet: {events}",
-        "sent": "{event} gesendet",
-        "select_sent": "{event} gesendet (ausgewählt: {values})",
-        "error_sent": "{event} gesendet (weich, keine echte Ausnahme)",
-        "b24_user": "{method} → ID: {id}, Name: {name}",
-        "b24_status": "{method} → {count} Status",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Anwendungsinstallation"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Bitte warten Sie einen Moment..."
         },
-        "demo": {
-          "caption": "Beispiele..."
-        },
-        "events": {
-          "caption": "Ereignisse..."
-        },
-        "placement": {
-          "caption": "Widgets..."
-        },
-        "userFields": {
-          "caption": "Benutzerfelder..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Serverseitige Skripte..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Installation fehlgeschlagen"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Anwendungseinstellungen",
-        "description": "Beispiel für die Arbeit mit Anwendungseinstellungen."
-      },
-      "actions": {
-        "save": "Speichern",
-        "cancel": "Abbrechen"
-      },
-      "error": {
-        "title": "Fehler",
-        "notAdmin": "Nur der Administrator kann die Anwendungseinstellungen bearbeiten."
-      },
-      "option": {
-        "history": {
-          "title": "Vorgangshistorie",
-          "alert": "Demonstration der Arbeit mit der Eigenschaft. Analog können beliebige Anwendungseigenschaften konfiguriert werden.",
-          "property_1": "Wie viele Tage soll der Verlauf aufbewahrt werden",
-          "property_2": "Ereignisüberschrift",
-          "property_bool": "Aufwärtstrend?"
-        },
-        "present": {
-          "title": "Ereignisprotokoll",
-          "alert": "Jeder Login von Mitarbeitern wird im Ereignisprotokoll angezeigt. Sie können jederzeit überprüfen, wer, wann und von welcher IP-Adresse sich bei Bitrix24 angemeldet hat."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Demonstration der Arbeit mit der Eigenschaft.",
-        "description": "Analog können beliebige Anwendungseigenschaften konfiguriert werden"
-      },
-      "field": {
-        "label": "Beispielfeld",
-        "description": "Das Ändern des Werts führt zur Neuerstellung des Diagramms",
-        "hint": "Trend"
-      },
-      "action": {
-        "settings": "Einstellungen öffnen"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Einbettung in die Deal-Karte",
-        "description": "Demonstration."
-      },
-      "action": "Mischen"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Backend-Status",
-      "description": {
-        "healthy": "Backend ist gesund ({msg})",
-        "checking": "Backend-Status wird überprüft...",
-        "error": "Interner Verbindungsfehler"
-      },
-      "action": "Status aktualisieren"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

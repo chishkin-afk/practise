@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Время клиента",
-    "nav": {
-      "home": "Главная",
-      "settings": "Настройки"
-    },
     "search": {
       "goTo": "Перейти"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Тестирование приложения"
-      },
-      "menu": {
-        "main": "Открыть"
-      },
-      "message": {
-        "title": "Привет!",
-        "line1": "Давайте протестируем работу приложения в Bitrix24."
-      },
-      "action": {
-        "telemetry_test": "Тест телеметрии"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Тест телеметрии"
-      },
-      "title": "Тест телеметрии",
-      "description": "Визуальная проверка всех каналов телеметрии: бэкенд-события, фронтенд-события, вызовы API Bitrix24.",
-      "section": {
-        "backend": "Бэкенд-события (PHP)",
-        "backend_desc": "Нажмите кнопку — PHP-бэкенд отправит 7 различных событий в OTel Collector.",
-        "frontend": "Фронтенд-события",
-        "frontend_desc": "Каждая кнопка / поле / форма отправляет соответствующее событие через useTelemetry.",
-        "b24api": "Вызовы Bitrix24 API",
-        "b24api_desc": "Прямые вызовы JS SDK с трекингом b24_api_call."
-      },
-      "action": {
-        "run_backend": "Запустить бэкенд-события",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (мягкий)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Назад"
-      },
-      "label": {
-        "select": "Выбор (ui_select_change)",
-        "form_field": "Поле формы",
-        "form_placeholder": "тестовое значение"
-      },
-      "status": {
-        "idle": "Ожидание",
-        "ok": "✓ Отправлено",
-        "error": "✗ Ошибка",
-        "result": "Результат"
-      },
-      "result": {
-        "backend_fired": "Отправлено событий: {count}: {events}",
-        "sent": "{event} отправлено",
-        "select_sent": "{event} отправлено (выбрано: {values})",
-        "error_sent": "{event} отправлено (мягко, без реального исключения)",
-        "b24_user": "{method} → ID: {id}, имя: {name}",
-        "b24_status": "{method} → статусов: {count}",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Установка приложения"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Нужно немного подождать..."
         },
-        "demo": {
-          "caption": "Примеры..."
-        },
-        "events": {
-          "caption": "События..."
-        },
-        "placement": {
-          "caption": "Виджеты..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Серверные скрипты..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Ошибка установки"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Настройки приложения",
-        "description": "Пример работы с настройками приложения."
-      },
-      "actions": {
-        "save": "Сохранить",
-        "cancel": "Отменить"
-      },
-      "error": {
-        "title": "Ошибка",
-        "notAdmin": "Только администратор может редактировать настройки приложения."
-      },
-      "option": {
-        "history": {
-          "title": "История опреация",
-          "alert": "Демонстрация работы со свойством. По аналогии можно настроить любые свойства приложения.",
-          "property_1": "Сколько дней хранить историю",
-          "property_2": "Заголовок события",
-          "property_bool": "Восходящий тренд?"
-        },
-        "present": {
-          "title": "Журнал событий",
-          "alert": "Каждый вход сотрудников отображается в Журнале событий. Вы всегда можете проверить, кто, когда и с каких IP-адресов заходил в Битрикс24."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Демонстрация работы со свойством.",
-        "description": "По аналогии можно настроить любые свойства приложения"
-      },
-      "field": {
-        "label": "Пример поля",
-        "description": "Смена значения приводит к перестроению графика",
-        "hint": "Тренд"
-      },
-      "action": {
-        "settings": "Открыть настройки"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Встройка в карточку сделки",
-        "description": "Демонстрация."
-      },
-      "action": "Перемешать"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Статус бэкэнда",
-      "description": {
-        "healthy": "Бэкэнд здоров ({msg})",
-        "checking": "Проверка работоспособности бэкэнда...",
-        "error": "Ошибка внутреннего соединения"
-      },
-      "action": "Обновить статус"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Звонок"
     },
     "installPlacements": "Добавление вкладок в CRM",
-    "demoTitle": "Предпросмотр интерфейса · вымышленный клиент",
-    "demoHint": "Здесь показан фиксированный пример. Доступ к CRM и проверка номеров работают после установки в Битрикс24.",
     "types": {
       "MOBILE": "Мобильный",
       "FIXED_LINE": "Стационарный",

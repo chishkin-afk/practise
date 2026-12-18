@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "Inicio",
-      "settings": "Configuración"
-    },
     "search": {
       "goTo": "Ir a"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Pruebas de la aplicación"
-      },
-      "menu": {
-        "main": "Abrir"
-      },
-      "message": {
-        "title": "¡Hola!",
-        "line1": "Vamos a probar el funcionamiento de la aplicación en Bitrix24."
-      },
-      "action": {
-        "telemetry_test": "Prueba de telemetría"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Prueba de telemetría"
-      },
-      "title": "Prueba de telemetría",
-      "description": "Verificación visual de todos los canales de telemetría: eventos del backend, eventos del frontend, llamadas a la API de Bitrix24.",
-      "section": {
-        "backend": "Eventos del backend (PHP)",
-        "backend_desc": "Presiona el botón — el backend PHP enviará 7 eventos diferentes al OTel Collector.",
-        "frontend": "Eventos del frontend",
-        "frontend_desc": "Cada botón / campo / formulario envía el evento correspondiente mediante useTelemetry.",
-        "b24api": "Llamadas a la API de Bitrix24",
-        "b24api_desc": "Llamadas directas al JS SDK con seguimiento b24_api_call."
-      },
-      "action": {
-        "run_backend": "Disparar eventos del backend",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (leve)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Volver"
-      },
-      "label": {
-        "select": "Selección (ui_select_change)",
-        "form_field": "Campo del formulario",
-        "form_placeholder": "valor de prueba"
-      },
-      "status": {
-        "idle": "En espera",
-        "ok": "✓ Enviado",
-        "error": "✗ Error",
-        "result": "Resultado"
-      },
-      "result": {
-        "backend_fired": "{count} eventos enviados: {events}",
-        "sent": "{event} enviado",
-        "select_sent": "{event} enviado (seleccionados: {values})",
-        "error_sent": "{event} enviado (leve, sin excepción real)",
-        "b24_user": "{method} → ID: {id}, nombre: {name}",
-        "b24_status": "{method} → {count} estados",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Instalación de la aplicación"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Hay que esperar un poco..."
         },
-        "demo": {
-          "caption": "Ejemplos..."
-        },
-        "events": {
-          "caption": "Eventos..."
-        },
-        "placement": {
-          "caption": "Widgets..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Scripts del servidor..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Error de instalación"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Configuración de la aplicación",
-        "description": "Ejemplo de trabajo con la configuración de la aplicación."
-      },
-      "actions": {
-        "save": "Guardar",
-        "cancel": "Cancelar"
-      },
-      "error": {
-        "title": "Error",
-        "notAdmin": "Solo el administrador puede editar la configuración de la aplicación."
-      },
-      "option": {
-        "history": {
-          "title": "Historial de operaciones",
-          "alert": "Demostración del trabajo con la propiedad. Por analogía, se pueden configurar cualquier propiedad de la aplicación.",
-          "property_1": "Cuántos días guardar el historial",
-          "property_2": "Título del evento",
-          "property_bool": "¿Tendencia alcista?"
-        },
-        "present": {
-          "title": "Registro de eventos",
-          "alert": "Cada entrada de los empleados se muestra en el Registro de eventos. Siempre puedes verificar quién, cuándo y desde qué dirección IP accedió a Bitrix24."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Demostración del trabajo con la propiedad.",
-        "description": "Por analogía, se pueden configurar cualquier propiedad de la aplicación"
-      },
-      "field": {
-        "label": "Ejemplo de campo",
-        "description": "Cambiar el valor provoca la reconstrucción del gráfico",
-        "hint": "Tendencia"
-      },
-      "action": {
-        "settings": "Abrir configuración"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Integración en la tarjeta de la transacción",
-        "description": "Demostración."
-      },
-      "action": "Mezclar"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Estado del backend",
-      "description": {
-        "healthy": "El backend está saludable ({msg})",
-        "checking": "Comprobando el estado del backend...",
-        "error": "Error de conexión interna"
-      },
-      "action": "Actualizar estado"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "首頁",
-      "settings": "設定"
-    },
     "search": {
       "goTo": "前往"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] 應用程式測試"
-      },
-      "menu": {
-        "main": "開啟"
-      },
-      "message": {
-        "title": "你好！",
-        "line1": "讓我們來測試 Bitrix24 中的應用程式運作。"
-      },
-      "action": {
-        "telemetry_test": "遙測測試"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "遙測測試"
-      },
-      "title": "遙測測試",
-      "description": "視覺化檢查所有遙測通道：後端事件、前端事件、Bitrix24 API 呼叫。",
-      "section": {
-        "backend": "後端事件（PHP）",
-        "backend_desc": "點擊按鈕 — PHP 後端將向 OTel Collector 傳送 7 個不同的事件。",
-        "frontend": "前端事件",
-        "frontend_desc": "每個按鈕 / 欄位 / 表單都會透過 useTelemetry 傳送相應的事件。",
-        "b24api": "Bitrix24 API 呼叫",
-        "b24api_desc": "帶有 b24_api_call 追蹤的 JS SDK 直接呼叫。"
-      },
-      "action": {
-        "run_backend": "觸發後端事件",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error（軟）",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← 返回"
-      },
-      "label": {
-        "select": "選擇（ui_select_change）",
-        "form_field": "表單欄位",
-        "form_placeholder": "測試值"
-      },
-      "status": {
-        "idle": "等待中",
-        "ok": "✓ 已傳送",
-        "error": "✗ 錯誤",
-        "result": "結果"
-      },
-      "result": {
-        "backend_fired": "已傳送 {count} 個事件：{events}",
-        "sent": "{event} 已傳送",
-        "select_sent": "{event} 已傳送（已選：{values}）",
-        "error_sent": "{event} 已傳送（軟錯誤，無實際例外）",
-        "b24_user": "{method} → ID: {id}, 姓名: {name}",
-        "b24_status": "{method} → {count} 個狀態",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "應用程式安裝"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "需要稍等一下…"
         },
-        "demo": {
-          "caption": "範例…"
-        },
-        "events": {
-          "caption": "事件…"
-        },
-        "placement": {
-          "caption": "小工具…"
-        },
-        "userFields": {
-          "caption": "Uf…"
-        },
-        "crm": {
-          "caption": "CRM…"
-        },
         "serverSide": {
           "caption": "伺服器端腳本…"
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "安裝失敗"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "應用程式設定",
-        "description": "應用程式設定運作範例。"
-      },
-      "actions": {
-        "save": "儲存",
-        "cancel": "取消"
-      },
-      "error": {
-        "title": "錯誤",
-        "notAdmin": "只有管理員可以編輯應用程式設定。"
-      },
-      "option": {
-        "history": {
-          "title": "操作歷史",
-          "alert": "屬性運作示範。依此類推，可以設定應用程式的任何屬性。",
-          "property_1": "歷史記錄保留天數",
-          "property_2": "事件標題",
-          "property_bool": "上升趨勢？"
-        },
-        "present": {
-          "title": "事件日誌",
-          "alert": "每位員工的登入都會顯示在事件日誌中。您可以隨時檢查誰在何時從哪些 IP 位址登入 Bitrix24。"
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "屬性運作示範。",
-        "description": "依此類推，可以設定應用程式的任何屬性"
-      },
-      "field": {
-        "label": "範例欄位",
-        "description": "變更值將導致圖表重建",
-        "hint": "趨勢"
-      },
-      "action": {
-        "settings": "開啟設定"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "嵌入交易卡",
-        "description": "示範。"
-      },
-      "action": "隨機排序"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "後端狀態",
-      "description": {
-        "healthy": "後端正常 ({msg})",
-        "checking": "正在檢查後端可用性…",
-        "error": "內部連線錯誤"
-      },
-      "action": "更新狀態"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

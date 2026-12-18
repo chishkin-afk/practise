@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "Laman utama",
-      "settings": "Tetapan"
-    },
     "search": {
       "goTo": "Pergi ke"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Ujian aplikasi"
-      },
-      "menu": {
-        "main": "Buka"
-      },
-      "message": {
-        "title": "Helo!",
-        "line1": "Mari uji fungsi aplikasi dalam Bitrix24."
-      },
-      "action": {
-        "telemetry_test": "Ujian telemetri"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Ujian telemetri"
-      },
-      "title": "Ujian telemetri",
-      "description": "Pengesahan visual semua saluran telemetri: acara backend, acara frontend, panggilan API Bitrix24.",
-      "section": {
-        "backend": "Acara backend (PHP)",
-        "backend_desc": "Tekan butang — backend PHP akan menghantar 7 acara berbeza ke OTel Collector.",
-        "frontend": "Acara frontend",
-        "frontend_desc": "Setiap butang / medan / borang menghantar acara yang sepadan melalui useTelemetry.",
-        "b24api": "Panggilan API Bitrix24",
-        "b24api_desc": "Panggilan terus JS SDK dengan penjejakan b24_api_call."
-      },
-      "action": {
-        "run_backend": "Cetuskan acara backend",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (lembut)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Kembali"
-      },
-      "label": {
-        "select": "Pilihan (ui_select_change)",
-        "form_field": "Medan borang",
-        "form_placeholder": "nilai ujian"
-      },
-      "status": {
-        "idle": "Menunggu",
-        "ok": "✓ Dihantar",
-        "error": "✗ Ralat",
-        "result": "Keputusan"
-      },
-      "result": {
-        "backend_fired": "{count} acara dihantar: {events}",
-        "sent": "{event} dihantar",
-        "select_sent": "{event} dihantar (dipilih: {values})",
-        "error_sent": "{event} dihantar (lembut, tiada pengecualian sebenar)",
-        "b24_user": "{method} → ID: {id}, nama: {name}",
-        "b24_status": "{method} → {count} status",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Pemasangan aplikasi"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Perlu tunggu sebentar..."
         },
-        "demo": {
-          "caption": "Contoh..."
-        },
-        "events": {
-          "caption": "Peristiwa..."
-        },
-        "placement": {
-          "caption": "Widget..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Skrip pelayan..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Pemasangan gagal"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Tetapan aplikasi",
-        "description": "Contoh kerja dengan tetapan aplikasi."
-      },
-      "actions": {
-        "save": "Simpan",
-        "cancel": "Batal"
-      },
-      "error": {
-        "title": "Ralat",
-        "notAdmin": "Hanya pentadbir yang boleh mengedit tetapan aplikasi."
-      },
-      "option": {
-        "history": {
-          "title": "Sejarah operasi",
-          "alert": "Demonstrasi kerja dengan sifat. Secara analogi, sebarang sifat aplikasi boleh dikonfigurasi.",
-          "property_1": "Berapa hari untuk menyimpan sejarah",
-          "property_2": "Tajuk peristiwa",
-          "property_bool": "Trend menaik?"
-        },
-        "present": {
-          "title": "Log peristiwa",
-          "alert": "Setiap kemasukan kakitangan dipaparkan dalam Log Peristiwa. Anda sentiasa boleh menyemak siapa, bila dan dari alamat IP mana yang mengakses Bitrix24."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Demonstrasi kerja dengan sifat.",
-        "description": "Secara analogi, sebarang sifat aplikasi boleh dikonfigurasi"
-      },
-      "field": {
-        "label": "Contoh medan",
-        "description": "Perubahan nilai menyebabkan graf dibina semula",
-        "hint": "Trend"
-      },
-      "action": {
-        "settings": "Buka tetapan"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Benamkan dalam kad tawaran",
-        "description": "Demonstrasi."
-      },
-      "action": "Kacau"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Status belakang",
-      "description": {
-        "healthy": "Belakang sihat ({msg})",
-        "checking": "Menyemak kebolehoperasian belakang...",
-        "error": "Ralat sambungan dalaman"
-      },
-      "action": "Kemas kini status"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

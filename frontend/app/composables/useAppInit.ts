@@ -1,4 +1,4 @@
-import { computed, type ComputedRef, ref } from 'vue'
+import type { ComputedRef } from 'vue'
 import { LoggerFactory, AjaxError, LoadDataType, useB24Helper } from '@bitrix24/b24jssdk'
 import type { B24Frame } from '@bitrix24/b24jssdk'
 import type { Locale } from 'vue-i18n'
@@ -14,10 +14,7 @@ export interface ProcessErrorData {
   homePageTitle?: string
 }
 
-const { initB24Helper, getB24Helper, destroyB24Helper: destroyB24HelperOry, usePullClient, useSubscribePullClient, startPullClient } = useB24Helper()
-const isInitB24Helper = ref(false)
-
-const moduleId = 'main'
+const { initB24Helper, getB24Helper, destroyB24Helper } = useB24Helper()
 
 /**
  * Composable handling application initialization
@@ -30,8 +27,6 @@ export const useAppInit = (loggerTitle?: string) => {
   )
 
   // Stores
-  const appSettings = useAppSettingsStore()
-  const userSettings = useUserSettingsStore()
   const user = useUserStore()
   const api = useApiStore()
 
@@ -51,55 +46,17 @@ export const useAppInit = (loggerTitle?: string) => {
       $b24,
       [
         LoadDataType.App,
-        LoadDataType.AppOptions,
-        LoadDataType.UserOptions,
-        LoadDataType.Currency,
         LoadDataType.Profile
       ]
     )
-    isInitB24Helper.value = true
-
-    const data = {
-      appInfo: getB24Helper().appInfo,
-      appSettings: getB24Helper().appOptions,
-      userSettings: getB24Helper().userOptions,
-      profileData: getB24Helper().profileInfo,
-    }
-    $logger.debug('Init data', { data })
-
-    /**
-     * @memo This can be used instead of `initB24Helper`
-     */
-    // const commands = {
-    //   appInfo: { method: 'app.info' },
-    //   appSettings: { method: 'app.option.get' },
-    //   userSettings: { method: 'user.option.get' },
-    //   profileData: { method: 'profile' }
-    // }
-    //
-    // const response = await $b24.actions.v2.batch.make({ calls: commands })
-    //
-    // const data = response.getData()
-    // $logger.debug('Init data', { data })
+    const profile = getB24Helper().profileInfo
 
     // Update stores with received data
     user.initFromBatch({
-      id: data.profileData?.data.id ?? undefined,
-      name: data.profileData?.data.name ?? undefined,
-      lastName: data.profileData?.data.lastName ?? undefined,
-      isAdmin: data.profileData?.data.isAdmin
-    })
-
-    appSettings.setB24($b24)
-    appSettings.initFromBatch({
-      version: (data.appInfo?.data.version ?? 1),
-      status: data.appInfo?.data.status,
-      configSettings: (data.appSettings?.data ?? new Map()).get('configSettings')
-    })
-
-    userSettings.setB24($b24)
-    userSettings.initFromBatch({
-      configSettings: (data.userSettings?.data ?? new Map()).get('configSettings')
+      id: profile?.data.id ?? undefined,
+      name: profile?.data.name ?? undefined,
+      lastName: profile?.data.lastName ?? undefined,
+      isAdmin: profile?.data.isAdmin
     })
 
     await api.init($b24)
@@ -119,52 +76,6 @@ export const useAppInit = (loggerTitle?: string) => {
     } else {
       $logger.warning('Locale is not supported', { lang: b24CurrentLang })
     }
-  }
-
-  /**
-   * Reloads data
-   */
-  async function reloadData() {
-    if (!b24Helper.value) {
-      throw new Error('useAppInit: call initApp() before reloadData()')
-    }
-
-    await b24Helper.value.loadData([
-      LoadDataType.AppOptions,
-      LoadDataType.UserOptions,
-      LoadDataType.Currency
-    ])
-
-    const data = {
-      appSettings: getB24Helper().appOptions,
-      userSettings: getB24Helper().userOptions
-    }
-
-    $logger.debug('Reload data', { data })
-
-    // Update stores with received data
-    appSettings.initFromBatch({
-      configSettings: (data.appSettings?.data ?? new Map()).get('configSettings')
-    })
-
-    userSettings.initFromBatch({
-      configSettings: (data.userSettings?.data ?? new Map()).get('configSettings')
-    })
-
-    $logger.info('reloadData stop')
-  }
-
-  const b24Helper = computed(() => {
-    if (isInitB24Helper.value) {
-      return getB24Helper()
-    }
-
-    return null
-  })
-
-  const destroyB24Helper = () => {
-    isInitB24Helper.value = false
-    destroyB24HelperOry()
   }
 
   function processErrorGlobal(
@@ -199,14 +110,8 @@ export const useAppInit = (loggerTitle?: string) => {
 
   return {
     $logger,
-    moduleId,
     initApp,
     initLang,
-    reloadData,
-    b24Helper,
-    usePullClient,
-    useSubscribePullClient,
-    startPullClient,
     destroyB24Helper,
     processErrorGlobal
   }

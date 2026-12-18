@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "Beranda",
-      "settings": "Pengaturan"
-    },
     "search": {
       "goTo": "Buka"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Pengujian aplikasi"
-      },
-      "menu": {
-        "main": "Buka"
-      },
-      "message": {
-        "title": "Halo!",
-        "line1": "Mari kita uji cara kerja aplikasi di Bitrix24."
-      },
-      "action": {
-        "telemetry_test": "Uji telemetri"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Uji telemetri"
-      },
-      "title": "Uji telemetri",
-      "description": "Verifikasi visual semua saluran telemetri: event backend, event frontend, panggilan API Bitrix24.",
-      "section": {
-        "backend": "Event backend (PHP)",
-        "backend_desc": "Tekan tombol — backend PHP akan mengirim 7 event berbeda ke OTel Collector.",
-        "frontend": "Event frontend",
-        "frontend_desc": "Setiap tombol / bidang / formulir mengirim event terkait melalui useTelemetry.",
-        "b24api": "Panggilan API Bitrix24",
-        "b24api_desc": "Panggilan langsung JS SDK dengan pelacakan b24_api_call."
-      },
-      "action": {
-        "run_backend": "Kirim event backend",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (ringan)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Kembali"
-      },
-      "label": {
-        "select": "Pilihan (ui_select_change)",
-        "form_field": "Bidang formulir",
-        "form_placeholder": "nilai uji"
-      },
-      "status": {
-        "idle": "Menunggu",
-        "ok": "✓ Terkirim",
-        "error": "✗ Kesalahan",
-        "result": "Hasil"
-      },
-      "result": {
-        "backend_fired": "{count} event terkirim: {events}",
-        "sent": "{event} terkirim",
-        "select_sent": "{event} terkirim (dipilih: {values})",
-        "error_sent": "{event} terkirim (ringan, tanpa pengecualian nyata)",
-        "b24_user": "{method} → ID: {id}, nama: {name}",
-        "b24_status": "{method} → {count} status",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Pemasangan aplikasi"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Harap tunggu sebentar..."
         },
-        "demo": {
-          "caption": "Contoh..."
-        },
-        "events": {
-          "caption": "Peristiwa..."
-        },
-        "placement": {
-          "caption": "Widget..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Skrip server..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Instalasi gagal"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Pengaturan aplikasi",
-        "description": "Contoh cara kerja dengan pengaturan aplikasi."
-      },
-      "actions": {
-        "save": "Simpan",
-        "cancel": "Batal"
-      },
-      "error": {
-        "title": "Kesalahan",
-        "notAdmin": "Hanya administrator yang dapat mengedit pengaturan aplikasi."
-      },
-      "option": {
-        "history": {
-          "title": "Riwayat operasi",
-          "alert": "Demonstrasi cara kerja dengan properti. Dengan analogi yang sama, Anda dapat mengonfigurasi properti aplikasi apa pun.",
-          "property_1": "Berapa hari riwayat disimpan",
-          "property_2": "Judul peristiwa",
-          "property_bool": "Tren naik?"
-        },
-        "present": {
-          "title": "Jurnal Peristiwa",
-          "alert": "Setiap masuknya karyawan ditampilkan di Jurnal Peristiwa. Anda selalu dapat memeriksa siapa, kapan, dan dari alamat IP mana yang masuk ke Bitrix24."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Demonstrasi cara kerja dengan properti.",
-        "description": "Dengan analogi yang sama, Anda dapat mengonfigurasi properti aplikasi apa pun"
-      },
-      "field": {
-        "label": "Contoh bidang",
-        "description": "Mengubah nilai menyebabkan grafik dibangun ulang",
-        "hint": "Tren"
-      },
-      "action": {
-        "settings": "Buka pengaturan"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Sisipan ke kartu kesepakatan",
-        "description": "Demonstrasi."
-      },
-      "action": "Acak"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Status backend",
-      "description": {
-        "healthy": "Backend sehat ({msg})",
-        "checking": "Memeriksa kesehatan backend...",
-        "error": "Kesalahan koneksi internal"
-      },
-      "action": "Perbarui status"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

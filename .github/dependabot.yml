@@ -54,48 +54,10 @@ updates:
           - "minor"
           - "patch"
 
-  - package-ecosystem: "pip"
-    directory: "/backends/python/django"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    cooldown:
-      default-days: 3
-    commit-message:
-      prefix: "deps"
-    groups:
-      python-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "composer"
-    directory: "/backends/php"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    cooldown:
-      default-days: 3
-    commit-message:
-      prefix: "deps"
-    # Symfony majors are bumped deliberately (extra.symfony.require in
-    # composer.json); bitrix24-php-lib does not support Symfony 8 yet.
-    ignore:
-      - dependency-name: "symfony/*"
-        update-types: ["version-update:semver-major"]
-    groups:
-      php-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
   - package-ecosystem: "docker"
     directories:
       - "/frontend"
       - "/backends/node/api"
-      - "/backends/python/django"
-      - "/backends/php/docker/php-cli"
-      - "/backends/php/docker/php-fpm"
     schedule:
       interval: "monthly"
     commit-message:

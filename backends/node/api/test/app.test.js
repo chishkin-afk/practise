@@ -87,7 +87,7 @@ test('health is public; data routes need a JWT', async () => {
   const health = await fetch(`${base}/api/health`);
   assert.equal(health.status, 200);
   assert.equal((await health.json()).backend, 'node');
-  assert.equal((await fetch(`${base}/api/enum`)).status, 401);
+  assert.equal((await post('/api/phone/lookup', { phone: '+442079460018' })).status, 401);
 });
 
 test('getToken refuses a portal without an installation — without any network call', async () => {

@@ -5,7 +5,7 @@
  * https://example.bitrix24.ru/rest/), never from the request.
  *
  * For anything beyond this, add @bitrix24/b24jssdk (B24OAuth) — see
- * instructions/node/knowledge.md.
+ * utils/verifyFrontendAuth.js.
  */
 export class Bitrix24RestError extends Error {
   constructor(method, code, description) {

@@ -36,8 +36,7 @@ export default defineNuxtConfig({
      */
     public: {
       appUrl: '',
-      apiUrl: '',
-      telemetryEnabled: ''
+      apiUrl: ''
     }
   },
 
@@ -45,7 +44,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Starter',
+      title: 'Время клиента',
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
       ],

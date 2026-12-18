@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "Головна",
-      "settings": "Налаштування"
-    },
     "search": {
       "goTo": "Перейти"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] Тестування додатка"
-      },
-      "menu": {
-        "main": "Відкрити"
-      },
-      "message": {
-        "title": "Привіт!",
-        "line1": "Давайте протестуємо роботу додатка в Bitrix24."
-      },
-      "action": {
-        "telemetry_test": "Тест телеметрії"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "Тест телеметрії"
-      },
-      "title": "Тест телеметрії",
-      "description": "Візуальна перевірка всіх каналів телеметрії: бекенд-події, фронтенд-події, виклики API Bitrix24.",
-      "section": {
-        "backend": "Бекенд-події (PHP)",
-        "backend_desc": "Натисніть кнопку — PHP-бекенд надішле 7 різних подій до OTel Collector.",
-        "frontend": "Фронтенд-події",
-        "frontend_desc": "Кожна кнопка / поле / форма надсилає відповідну подію через useTelemetry.",
-        "b24api": "Виклики Bitrix24 API",
-        "b24api_desc": "Прямі виклики JS SDK з трекінгом b24_api_call."
-      },
-      "action": {
-        "run_backend": "Запустити бекенд-події",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (м'який)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← Назад"
-      },
-      "label": {
-        "select": "Вибір (ui_select_change)",
-        "form_field": "Поле форми",
-        "form_placeholder": "тестове значення"
-      },
-      "status": {
-        "idle": "Очікування",
-        "ok": "✓ Надіслано",
-        "error": "✗ Помилка",
-        "result": "Результат"
-      },
-      "result": {
-        "backend_fired": "Надіслано подій: {count}: {events}",
-        "sent": "{event} надіслано",
-        "select_sent": "{event} надіслано (вибрано: {values})",
-        "error_sent": "{event} надіслано (м'яко, без реального винятку)",
-        "b24_user": "{method} → ID: {id}, ім'я: {name}",
-        "b24_status": "{method} → статусів: {count}",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "Встановлення додатка"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "Потрібно трохи зачекати..."
         },
-        "demo": {
-          "caption": "Приклади..."
-        },
-        "events": {
-          "caption": "Події..."
-        },
-        "placement": {
-          "caption": "Віджети..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "Серверні скрипти..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "Помилка встановлення"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "Налаштування додатка",
-        "description": "Приклад роботи з налаштуваннями додатка."
-      },
-      "actions": {
-        "save": "Зберегти",
-        "cancel": "Скасувати"
-      },
-      "error": {
-        "title": "Помилка",
-        "notAdmin": "Тільки адміністратор може редагувати налаштування додатка."
-      },
-      "option": {
-        "history": {
-          "title": "Історія операцій",
-          "alert": "Демонстрація роботи з властивістю. За аналогією можна налаштувати будь-які властивості додатка.",
-          "property_1": "Скільки днів зберігати історію",
-          "property_2": "Заголовок події",
-          "property_bool": "Висхідний тренд?"
-        },
-        "present": {
-          "title": "Журнал подій",
-          "alert": "Кожен вхід співробітників відображається в Журналі подій. Ви завжди можете перевірити, хто, коли і з яких IP-адрес заходив у Бітрікс24."
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "Демонстрація роботи з властивістю.",
-        "description": "За аналогією можна налаштувати будь-які властивості додатка"
-      },
-      "field": {
-        "label": "Приклад поля",
-        "description": "Зміна значення призводить до перебудови графіка",
-        "hint": "Тренд"
-      },
-      "action": {
-        "settings": "Відкрити налаштування"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "Вбудовування в картку угоди",
-        "description": "Демонстрація."
-      },
-      "action": "Перемішати"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "Статус бекенда",
-      "description": {
-        "healthy": "Бекенд здоров ({msg})",
-        "checking": "Перевірка працездатності бекенда...",
-        "error": "Помилка внутрішнього з'єднання"
-      },
-      "action": "Оновити статус"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",

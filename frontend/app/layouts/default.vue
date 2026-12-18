@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, CommandPaletteGroup, CommandPaletteItem } from '@bitrix24/b24ui-nuxt'
 import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import PulseIcon from '@bitrix24/b24icons-vue/outline/PulseIcon'
 import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
 
 /**
@@ -10,19 +9,14 @@ import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
  * Add a section here: one entry in `links[0]` (it also appears in the search).
  */
 const { t } = useI18n()
-const config = useRuntimeConfig()
 const user = useUserStore()
 
 const open = ref(false)
 const close = () => { open.value = false }
-const isTelemetryEnabled = computed(() => String(config.public.telemetryEnabled) === 'true')
 
 const links = computed<NavigationMenuItem[][]>(() => [
   [
-    { label: t('phone.checkNumber'), icon: HomeIcon, to: '/', exact: true, onSelect: close },
-    ...(isTelemetryEnabled.value
-      ? [{ label: t('page.index.action.telemetry_test'), icon: PulseIcon, to: '/telemetry-test', onSelect: close }]
-      : [])
+    { label: t('phone.checkNumber'), icon: HomeIcon, to: '/', exact: true, onSelect: close }
   ]
 ])
 

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { inspectPhone, createPhoneService, parseUtcOffset, PhoneInputError } from '../services/phoneInfo.js';
+import { inspectPhone, createPhoneService, PhoneInputError } from '../services/phoneInfo.js';
+import { parseUtcOffset } from '../services/chtoData.js';
 
 test('Russian national format is normalized without inventing a timezone or carrier', () => {
   const phone = inspectPhone('8 (916) 123-45-67');

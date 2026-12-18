@@ -5,14 +5,12 @@
  * `AUTH_ID` is checked by the Bitrix24 OAuth server (`app.info`) — a fixed,
  * trusted host, never the portal named in the request (the caller controls
  * that). The answer must name OUR `client_id`, the same domain and `member_id`
- * the request claims, and an installed app. This is the check b24pysdk's
- * `validate_placement_request` does; it works for local and Marketplace apps.
+ * the request claims, and an installed app. This works for local and Marketplace apps.
  *
  * OAuth servers are per region. `B24_OAUTH_SERVER_URL` (if set) is asked first,
  * then the other region. The refresh token is never sent.
  *
- * The Node starter does not store installations (see `/api/install`), so unlike
- * the PHP backend it cannot additionally require a completed local install.
+ * `/api/getToken` additionally requires a local installation in the accounts DB.
  */
 
 export const OAUTH_SERVERS = ['https://oauth.bitrix.info/', 'https://oauth.bitrix24.tech/'];

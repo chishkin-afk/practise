@@ -14,11 +14,7 @@ export default withNuxt(
     // loosely-typed REST payloads). The rule stays 'error' everywhere else, so
     // new code cannot silently introduce `any`. Trim this list as files get typed.
     files: [
-      '**/stores/appSettings.ts',
-      '**/stores/userSettings.ts',
       '**/pages/install.client.vue',
-      '**/pages/slider/app-options.client.vue',
-      '**/middleware/01.app.page.or.slider.global.ts',
       '**/shared/types/base.d.ts'
     ],
     rules: {

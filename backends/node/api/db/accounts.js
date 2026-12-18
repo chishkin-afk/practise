@@ -2,10 +2,9 @@ import { randomUUID } from 'node:crypto';
 
 /**
  * Bitrix24 accounts (one row per portal user who installed the app) in the
- * `bitrix24account` table from infrastructure/database/init*.sql — the same
- * table the PHP backend uses, for PostgreSQL and MySQL.
+ * `bitrix24account` table from infrastructure/database/init*.sql, for PostgreSQL and MySQL.
  *
- * Lifecycle (same as PHP):
+ * Lifecycle:
  *   /api/install   -> row with status 'new' + OAuth tokens
  *   ONAPPINSTALL   -> application_token stored, status 'active'
  *   ONAPPUNINSTALL -> status 'deleted' (only with the stored application_token)

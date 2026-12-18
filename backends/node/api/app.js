@@ -7,7 +7,7 @@ import { callRest } from './utils/bitrix24Rest.js';
 import { createPhoneService, PhoneInputError } from './services/phoneInfo.js';
 
 // Keys that carry Bitrix24 OAuth tokens — never write these to logs.
-// Same list as App\Service\LogRedactor in the PHP backend; matched case-insensitively.
+// Matched case-insensitively.
 const SENSITIVE_KEYS = ['auth_id', 'refresh_id', 'refresh_token', 'access_token', 'application_token'];
 
 /**
@@ -51,21 +51,9 @@ export function createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl = f
   // Bitrix24 sends event callbacks as application/x-www-form-urlencoded.
   app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
-  app.get('/', (req, res) => {
-    res.json(['!default route for index page, please use /api/* routes']);
-  });
-
   // Public liveness probe (same in every backend): no auth, no sensitive data.
   app.get('/api/health', (req, res) => {
     res.json({ status: 'healthy', backend: 'node', timestamp: Math.floor(Date.now() / 1000) });
-  });
-
-  app.get('/api/enum', verifyToken, (req, res) => {
-    res.json(['option 1', 'option 2', 'option 3']);
-  });
-
-  app.get('/api/list', verifyToken, (req, res) => {
-    res.json(['element 1', 'element 2', 'element 3']);
   });
 
   // One phone per request; no storage or logging of customer numbers.

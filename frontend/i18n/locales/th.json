@@ -1,75 +1,11 @@
 {
   "layout": {
     "appTitle": "Client time",
-    "nav": {
-      "home": "หน้าแรก",
-      "settings": "การตั้งค่า"
-    },
     "search": {
       "goTo": "ไปที่"
     }
   },
   "page": {
-    "index": {
-      "seo": {
-        "title": "[playground] การทดสอบแอปพลิเคชัน"
-      },
-      "menu": {
-        "main": "เปิด"
-      },
-      "message": {
-        "title": "สวัสดี!",
-        "line1": "มาทดสอบการทำงานของแอปพลิเคชันใน Bitrix24 กัน"
-      },
-      "action": {
-        "telemetry_test": "ทดสอบเทเลเมทรี"
-      }
-    },
-    "telemetry-test": {
-      "seo": {
-        "title": "ทดสอบเทเลเมทรี"
-      },
-      "title": "ทดสอบเทเลเมทรี",
-      "description": "ตรวจสอบช่องทางเทเลเมทรีทั้งหมดด้วยสายตา: เหตุการณ์แบ็กเอนด์ เหตุการณ์ฟรอนต์เอนด์ การเรียก Bitrix24 API",
-      "section": {
-        "backend": "เหตุการณ์แบ็กเอนด์ (PHP)",
-        "backend_desc": "กดปุ่ม — แบ็กเอนด์ PHP จะส่งเหตุการณ์ 7 แบบไปยัง OTel Collector",
-        "frontend": "เหตุการณ์ฟรอนต์เอนด์",
-        "frontend_desc": "แต่ละปุ่ม / ฟิลด์ / ฟอร์มจะส่งเหตุการณ์ที่เกี่ยวข้องผ่าน useTelemetry",
-        "b24api": "การเรียก Bitrix24 API",
-        "b24api_desc": "การเรียก JS SDK โดยตรงพร้อมการติดตาม b24_api_call"
-      },
-      "action": {
-        "run_backend": "ส่งเหตุการณ์แบ็กเอนด์",
-        "button_click": "ui_button_click",
-        "form_submit": "ui_form_submit",
-        "error_track": "ui_error (แบบอ่อน)",
-        "b24_user": "user.current",
-        "b24_status": "crm.status.list",
-        "b24_placement": "placement.info",
-        "back": "← กลับ"
-      },
-      "label": {
-        "select": "การเลือก (ui_select_change)",
-        "form_field": "ฟิลด์ฟอร์ม",
-        "form_placeholder": "ค่าทดสอบ"
-      },
-      "status": {
-        "idle": "รอ",
-        "ok": "✓ ส่งแล้ว",
-        "error": "✗ ข้อผิดพลาด",
-        "result": "ผลลัพธ์"
-      },
-      "result": {
-        "backend_fired": "ส่งเหตุการณ์แล้ว {count} รายการ: {events}",
-        "sent": "ส่ง {event} แล้ว",
-        "select_sent": "ส่ง {event} แล้ว (ที่เลือก: {values})",
-        "error_sent": "ส่ง {event} แล้ว (แบบอ่อน ไม่มีข้อยกเว้นจริง)",
-        "b24_user": "{method} → ID: {id}, ชื่อ: {name}",
-        "b24_status": "{method} → {count} สถานะ",
-        "b24_placement": "placement: {placement}, options: {options}"
-      }
-    },
     "install": {
       "seo": {
         "title": "การติดตั้งแอปพลิเคชัน"
@@ -81,21 +17,6 @@
         "init": {
           "caption": "โปรดรอสักครู่..."
         },
-        "demo": {
-          "caption": "ตัวอย่าง..."
-        },
-        "events": {
-          "caption": "เหตุการณ์..."
-        },
-        "placement": {
-          "caption": "วิดเจ็ต..."
-        },
-        "userFields": {
-          "caption": "Uf..."
-        },
-        "crm": {
-          "caption": "CRM..."
-        },
         "serverSide": {
           "caption": "สคริปต์ฝั่งเซิร์ฟเวอร์..."
         },
@@ -106,69 +27,6 @@
       "toast": {
         "errorTitle": "การติดตั้งล้มเหลว"
       }
-    },
-    "app-options": {
-      "seo": {
-        "title": "การตั้งค่าแอปพลิเคชัน",
-        "description": "ตัวอย่างการทำงานกับการตั้งค่าแอปพลิเคชัน"
-      },
-      "actions": {
-        "save": "บันทึก",
-        "cancel": "ยกเลิก"
-      },
-      "error": {
-        "title": "ข้อผิดพลาด",
-        "notAdmin": "เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถแก้ไขการตั้งค่าแอปพลิเคชันได้"
-      },
-      "option": {
-        "history": {
-          "title": "ประวัติการดำเนินงาน",
-          "alert": "การสาธิตการทำงานกับคุณสมบัติ โดยสามารถตั้งค่าคุณสมบัติใดๆ ของแอปพลิเคชันได้ในทำนองเดียวกัน",
-          "property_1": "เก็บประวัติกี่วัน",
-          "property_2": "หัวเรื่องเหตุการณ์",
-          "property_bool": "แนวโน้มขาขึ้น?"
-        },
-        "present": {
-          "title": "บันทึกเหตุการณ์",
-          "alert": "การเข้าสู่ระบบของพนักงานแต่ละครั้งจะแสดงในบันทึกเหตุการณ์ คุณสามารถตรวจสอบได้เสมอว่าใคร เข้าเมื่อใด และจากที่อยู่ IP ใดที่เข้าสู่ระบบ Bitrix24"
-        }
-      }
-    }
-  },
-  "uf": {
-    "demo": {
-      "alert": {
-        "title": "การสาธิตการทำงานกับคุณสมบัติ",
-        "description": "โดยสามารถตั้งค่าคุณสมบัติใดๆ ของแอปพลิเคชันได้ในทำนองเดียวกัน"
-      },
-      "field": {
-        "label": "ตัวอย่างฟิลด์",
-        "description": "การเปลี่ยนค่าทำให้กราฟถูกสร้างใหม่",
-        "hint": "แนวโน้ม"
-      },
-      "action": {
-        "settings": "เปิดการตั้งค่า"
-      }
-    }
-  },
-  "placement": {
-    "crm_deal_detail_tab": {
-      "seo": {
-        "title": "การฝังในบัตรดีล",
-        "description": "การสาธิต"
-      },
-      "action": "สับเปลี่ยน"
-    }
-  },
-  "components": {
-    "backendStatus": {
-      "title": "สถานะแบ็กเอนด์",
-      "description": {
-        "healthy": "แบ็กเอนด์ปกติ ({msg})",
-        "checking": "กำลังตรวจสอบสภาพการทำงานของแบ็กเอนด์...",
-        "error": "ข้อผิดพลาดการเชื่อมต่อภายใน"
-      },
-      "action": "อัปเดตสถานะ"
     }
   },
   "phone": {
@@ -232,8 +90,6 @@
       "call": "Call"
     },
     "installPlacements": "Registering CRM tabs",
-    "demoTitle": "Interface preview · fictional customer",
-    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
     "types": {
       "MOBILE": "Mobile",
       "FIXED_LINE": "Landline",
