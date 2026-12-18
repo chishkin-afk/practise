@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import verifyToken from './utils/verifyToken.js';
 import { confirmAccessToken, normalizeDomain, verifyFrontendAuth, FrontendAuthError } from './utils/verifyFrontendAuth.js';
 import { callRest } from './utils/bitrix24Rest.js';
+import { createPhoneService, PhoneInputError } from './services/phoneInfo.js';
 
 // Keys that carry Bitrix24 OAuth tokens — never write these to logs.
 // Same list as App\Service\LogRedactor in the PHP backend; matched case-insensitively.
@@ -41,7 +42,7 @@ const LIFECYCLE_EVENTS = ['ONAPPINSTALL', 'ONAPPUNINSTALL'];
  *   logger?: Pick<Console, 'log' | 'warn' | 'error'>,
  * }} deps
  */
-export function createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl = fetch, oauthServers, logger = console }) {
+export function createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl = fetch, oauthServers, logger = console, phoneLookup = createPhoneService() }) {
   const oauth = { clientId, fetchImpl, ...(oauthServers ? { servers: oauthServers } : {}) };
   const app = express();
 
@@ -65,6 +66,33 @@ export function createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl = f
 
   app.get('/api/list', verifyToken, (req, res) => {
     res.json(['element 1', 'element 2', 'element 3']);
+  });
+
+  // One phone per request; no storage or logging of customer numbers.
+  // Per-portal budget also bounds requests to the free registry service (single-process limit).
+  const phoneBudgets = new Map();
+  app.post('/api/phone/lookup', verifyToken, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const now = Date.now();
+    for (const [key, value] of phoneBudgets) {
+      if (value.reset <= now) phoneBudgets.delete(key);
+    }
+    const portal = req.user?.member_id;
+    if (typeof portal !== 'string' || !portal) return res.status(401).json({ error: 'INVALID_TOKEN' });
+    const budget = phoneBudgets.get(portal) ?? { count: 0, reset: now + 60_000 };
+    if (budget.count >= 60 || (!phoneBudgets.has(portal) && phoneBudgets.size >= 10000)) {
+      res.set('Retry-After', '60');
+      return res.status(429).json({ error: 'RATE_LIMITED' });
+    }
+    budget.count++;
+    phoneBudgets.set(portal, budget);
+    try {
+      res.json(await phoneLookup(req.body?.phone));
+    } catch (error) {
+      res.status(error instanceof PhoneInputError ? 400 : 500).json({
+        error: error instanceof PhoneInputError ? 'INVALID_PHONE' : 'LOOKUP_FAILED',
+      });
+    }
   });
 
   // Installation from the frontend install page (before installFinish()).

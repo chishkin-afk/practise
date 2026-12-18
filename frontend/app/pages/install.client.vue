@@ -52,73 +52,10 @@ const steps = ref<Record<string, IStep>>({
     caption: t('page.install.step.init.caption'),
     action: makeInit
   },
-  demo: {
-    caption: t('page.install.step.demo.caption'),
-    action: async () => {
-      return sleepAction(1000)
-    }
-  },
-  // events: {
-  //   caption: t('page.install.step.events.caption'),
-  //   action: async () => {
-  //     /**
-  //      * Registering onAppInstall | onAppUninstall
-  //      */
-  //     await $b24.actions.v2.batch.make({ calls: [
-  //       {
-  //         method: 'event.unbind',
-  //         params: {
-  //           event: 'ONAPPINSTALL',
-  //           handler: `${appUrl}/api/event/onAppInstall`
-  //         }
-  //       },
-  //       {
-  //         method: 'event.unbind',
-  //         params: {
-  //           event: 'ONAPPUNINSTALL',
-  //           handler: `${appUrl}/api/event/onAppUninstall`
-  //         }
-  //       },
-  //       {
-  //         method: 'event.bind',
-  //         params: {
-  //           event: 'ONAPPINSTALL',
-  //           handler: `${appUrl}/api/event/onAppInstall`
-  //         }
-  //       },
-  //       {
-  //         method: 'event.bind',
-  //         params: {
-  //           event: 'ONAPPUNINSTALL',
-  //           handler: `${appUrl}/api/event/onAppUninstall`
-  //         }
-  //       }
-  //     ] })
-  //   }
-  // },
   placement: {
-    caption: t('page.install.step.placement.caption'),
+    caption: t('phone.installPlacements'),
     action: makePlacement
   },
-  userFields: {
-    caption: t('page.install.step.userFields.caption'),
-    action: makeUserFields
-  },
-  // crm: {
-  //   caption: t('page.install.step.crm.caption'),
-  //   action: async () => {
-  //     /**
-  //      * Some actions for crm
-  //      */
-  //     if (steps.value.crm) {
-  //       steps.value.crm.data = {
-  //         par31: 'val31',
-  //         par32: 'val32'
-  //       }
-  //     }
-  //     return sleepAction()
-  //   }
-  // },
   serverSide: {
     caption: t('page.install.step.serverSide.caption'),
     action: async () => {
@@ -178,58 +115,26 @@ async function runBatch(calls: { method: string, params?: Record<string, unknown
   }
 }
 
-/**
- * Binds the demo CRM deal tab. Idempotent: any existing binding of this placement
- * (even one with a stale handler after a domain change) is removed first.
- */
+/** Register only supported placements exposed by this portal and the granted scopes. */
 async function makePlacement(): Promise<void> {
   const url = requireAppUrl()
-  const placement = 'CRM_DEAL_DETAIL_TAB'
-  const placementList = (steps.value.init?.data?.placementList ?? []) as { placement: string }[]
-  const exists = placementList.some(item => item.placement === placement)
-
-  $logger.debug('Placement registration', { placement, exists })
-
-  await runBatch([
-    ...(exists ? [{ method: 'placement.unbind', params: { PLACEMENT: placement } }] : []),
-    {
-      method: 'placement.bind',
-      params: {
+  const available = await $b24.actions.v2.call.make({ method: 'placement.list' })
+  if (!available.isSuccess) throw new Error(available.getErrorMessages().join('; '))
+  const placements = phonePlacements(available.getData()?.result)
+  if (!placements.includes('CRM_CONTACT_DETAIL_TAB')) throw new Error('CRM placements unavailable. Grant crm and placement scopes.')
+  const registered = (steps.value.init?.data?.placementList ?? []) as { placement: string, handler: string }[]
+  for (const placement of placements) {
+    const existing = registered.filter(item => item.placement === placement)
+    // Unbind exact handlers; never remove unrelated placements of the application.
+    await runBatch([
+      ...existing.map(item => ({ method: 'placement.unbind', params: { PLACEMENT: placement, HANDLER: item.handler } })),
+      { method: 'placement.bind', params: {
         PLACEMENT: placement,
-        HANDLER: `${url}/handler/placement-crm-deal-detail-tab`,
-        TITLE: '[demo] Some Tab',
-        OPTIONS: {
-          errorHandlerUrl: `${url}/handler/background-some-problem`
-        }
-      }
-    }
-  ])
-}
-
-/** Adds the demo user-field type, or updates it on reinstall. */
-async function makeUserFields(): Promise<void> {
-  const url = requireAppUrl()
-  const env = import.meta.dev ? 'dev' : 'prod'
-  const typeId = `some_type_${env}`
-  const typeList = (steps.value.init?.data?.userFieldTypeList ?? []) as { USER_TYPE_ID: string }[]
-  const exists = typeList.some(item => item.USER_TYPE_ID === typeId)
-
-  $logger.debug('UserField registration', { typeId, exists })
-
-  await runBatch([
-    {
-      method: exists ? 'userfieldtype.update' : 'userfieldtype.add',
-      params: {
-        USER_TYPE_ID: typeId,
-        HANDLER: `${url}/handler/uf.demo`,
-        TITLE: `[${env}] Some Type`,
-        DESCRIPTION: 'Some Description',
-        OPTIONS: {
-          height: 105
-        }
-      }
-    }
-  ])
+        HANDLER: `${url}/handler/client-info`,
+        TITLE: t('phone.appName')
+      } }
+    ])
+  }
 }
 
 async function makeInit(): Promise<void> {
@@ -238,10 +143,9 @@ async function makeInit(): Promise<void> {
       calls: {
         appInfo: { method: 'app.info' },
         profile: { method: 'profile' },
-        userFieldTypeList: { method: 'userfieldtype.list' },
         placementList: { method: 'placement.get' }
       },
-      // The four reads are independent: run them all, then report every failure at once.
+      // The reads are independent: run them all, then report every failure at once.
       options: { isHaltOnError: false }
     })
 
@@ -267,12 +171,6 @@ async function makeInit(): Promise<void> {
         LAST_NAME?: string
         NAME?: string
       }
-      userFieldTypeList: {
-        USER_TYPE_ID: string
-        HANDLER: string
-        TITLE: string
-        DESCRIPTION: string
-      }[]
       placementList: {
         placement: string
         userId: number

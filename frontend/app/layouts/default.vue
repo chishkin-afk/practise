@@ -3,9 +3,6 @@ import type { NavigationMenuItem, CommandPaletteGroup, CommandPaletteItem } from
 import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
 import PulseIcon from '@bitrix24/b24icons-vue/outline/PulseIcon'
 import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 /**
  * Main application shell: collapsible sidebar + search (⌘K) + page panels.
@@ -22,15 +19,10 @@ const isTelemetryEnabled = computed(() => String(config.public.telemetryEnabled)
 
 const links = computed<NavigationMenuItem[][]>(() => [
   [
-    { label: t('layout.nav.home'), icon: HomeIcon, to: '/', exact: true, onSelect: close },
+    { label: t('phone.checkNumber'), icon: HomeIcon, to: '/', exact: true, onSelect: close },
     ...(isTelemetryEnabled.value
       ? [{ label: t('page.index.action.telemetry_test'), icon: PulseIcon, to: '/telemetry-test', onSelect: close }]
       : [])
-  ],
-  [
-    { label: 'Bitrix24 REST API', icon: Bitrix24Icon, to: 'https://apidocs.bitrix24.com/', target: '_blank' },
-    { label: 'Bitrix24 UI Kit', icon: InfoCircleIcon, to: 'https://bitrix24.github.io/b24ui/', target: '_blank' },
-    { label: 'GitHub', icon: GitHubIcon, to: 'https://github.com/bitrix-tools/b24-ai-starter', target: '_blank' }
   ]
 ])
 
@@ -63,7 +55,6 @@ const groups = computed<CommandPaletteGroup[]>(() => [
       <template #default="{ collapsed }">
         <B24DashboardSearchButton :collapsed="collapsed" class="opacity-70 hover:opacity-100" />
         <B24NavigationMenu :collapsed="collapsed" :items="links[0]" orientation="vertical" popover />
-        <B24NavigationMenu :collapsed="collapsed" :items="links[1]" orientation="vertical" class="mt-auto" />
       </template>
 
       <template #footer="{ collapsed }">

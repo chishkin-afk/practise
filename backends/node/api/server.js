@@ -2,6 +2,7 @@ import { Pool } from 'pg';
 import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
 import { createApp } from './app.js';
+import { createPhoneService } from './services/phoneInfo.js';
 import { createAccountsRepository, createDb } from './db/accounts.js';
 
 dotenv.config({ quiet: true });
@@ -34,6 +35,7 @@ pool.on('error', (err) => {
 });
 
 const app = createApp({
+  phoneLookup: createPhoneService({ enabled: process.env.PHONE_ENRICHMENT_ENABLED?.trim().toLowerCase() !== 'false' }),
   accounts: createAccountsRepository(createDb(pool, dbType)),
   clientId: process.env.CLIENT_ID,
   jwtSecret: process.env.JWT_SECRET,

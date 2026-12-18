@@ -1,6 +1,6 @@
 {
   "layout": {
-    "appTitle": "Starter",
+    "appTitle": "Client time",
     "nav": {
       "home": "Início",
       "settings": "Configurações"
@@ -170,5 +170,85 @@
       },
       "action": "Atualizar status"
     }
+  },
+  "phone": {
+    "appName": "Client time",
+    "badge": "CLIENT INFORMATION",
+    "title": "Call at the right time.",
+    "subtitle": "Phone details and local time, right where you work with your customer.",
+    "refresh": "Refresh",
+    "checkNumber": "Check any phone number",
+    "inputHint": "Use an international number with +. National numbers are interpreted as Russian.",
+    "number": "Phone number",
+    "placeholder": "+7 999 123-45-67",
+    "check": "Check number",
+    "country": "Country",
+    "region": "Region / city",
+    "operator": "Number range operator",
+    "portability": "Number portability",
+    "notChecked": "Not checked",
+    "unknown": "Unknown",
+    "copy": "Copy number",
+    "copied": "Number copied",
+    "copyFailed": "Could not copy. Select and copy the number manually.",
+    "localTime": "Local time by number",
+    "callable": "Daytime · 09:00–18:00",
+    "later": "Outside 09:00–18:00",
+    "chooseZone": "Select the customer’s time zone",
+    "multipleZones": "The number does not identify a single time zone",
+    "timezone": "Customer time zone",
+    "automatic": "Detect automatically",
+    "zoneHint": "Select a zone confirmed by the customer. This choice lasts until this card is closed or refreshed.",
+    "manualSource": "Time zone selected manually.",
+    "sources": {
+      "country": "Time zone from the numbering country.",
+      "provider": "Approximate UTC offset from ChtoData and the numbering registry.",
+      "unknown": "Time zone could not be determined automatically."
+    },
+    "enrichment": {
+      "disabled": "Basic lookup. Russian registry enrichment is disabled or not applicable to this number.",
+      "available": "Region and range operator: ChtoData, public numbering registry. Approximate data; number portability is not accounted for.",
+      "unavailable": "The free ChtoData service is unavailable. Showing basic data; you can select the time zone manually.",
+      "unconfirmed": "ChtoData could not confirm this number. Showing basic information."
+    },
+    "invalidPhone": "Enter one valid phone number. Use + and the country code for international numbers.",
+    "rateLimited": "Too many checks. Wait a minute and try again.",
+    "lookupFailed": "Could not check the number. Check your connection and Node.js backend, then retry.",
+    "crmError": "Could not load the CRM card",
+    "crmErrorHint": "Check CRM permissions and reopen the saved card. Manual phone lookup remains available.",
+    "partial": "Some linked records could not be loaded. Check your CRM access and refresh.",
+    "crmPhones": "Phones in this card: {count}",
+    "incomingCall": "Call participant",
+    "noPhones": "No phone numbers in this record. Add a phone in CRM and refresh.",
+    "precisionTitle": "Time is a guide, not the customer’s location",
+    "precisionHint": "Numbers identify a numbering country, not the person’s current location. People travel and port numbers. The 09:00–18:00 indicator does not account for weekends or personal preferences. Confirm the time zone with the customer.",
+    "privacy": "No messenger connections. This app does not save lookups. Russian numbers are sent to the free ChtoData service for region and range operator information.",
+    "kinds": {
+      "lead": "Lead",
+      "contact": "Contact",
+      "company": "Company",
+      "deal": "Deal",
+      "dynamic": "Smart process",
+      "call": "Call"
+    },
+    "installPlacements": "Registering CRM tabs",
+    "demoTitle": "Interface preview · fictional customer",
+    "demoHint": "This is a fixed example. CRM access and phone lookups work after installation in Bitrix24.",
+    "types": {
+      "MOBILE": "Mobile",
+      "FIXED_LINE": "Landline",
+      "FIXED_LINE_OR_MOBILE": "Landline or mobile",
+      "TOLL_FREE": "Toll free",
+      "PREMIUM_RATE": "Premium rate",
+      "SHARED_COST": "Shared cost",
+      "VOIP": "VoIP",
+      "PERSONAL_NUMBER": "Personal number",
+      "PAGER": "Pager",
+      "UAN": "Universal access number",
+      "VOICEMAIL": "Voicemail",
+      "UNKNOWN": "Unknown"
+    },
+    "installationRequired": "Installation needs to be completed",
+    "installationRequiredHint": "Ask a portal administrator to open the application and complete the installation wizard."
   }
 }

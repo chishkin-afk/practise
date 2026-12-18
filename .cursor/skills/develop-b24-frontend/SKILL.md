@@ -146,9 +146,17 @@ Notes:
 
 * `$b24` is obtained inside `onMounted` (or with top-level `await`, as `install.client.vue` does); never call it before `$initializeB24Frame()` resolves.
 * `useAppInit()` also returns `moduleId`, `reloadData`, `initLang`, `usePullClient`, `useSubscribePullClient`, `startPullClient` (pull events — see `handler/uf.demo` and `slider/app-options`).
-* `install.client.vue` calls only `initLang` (there is no JWT before installation), runs the steps (`app.info`/`placement.get` batch → `placement.bind` → `userfieldtype.add|update` → `apiStore.postInstall` → `$b24.installFinish()`).
+* `install.client.vue` calls only `initLang` (there is no JWT before installation), runs the steps (`app.info`/`placement.get` batch → `placement.list` → supported `placement.bind` calls → `apiStore.postInstall` → `$b24.installFinish()`).
 * Placement pages resize the frame: `$b24.parent.fitWindow()` / `$b24.parent.resizeWindowAuto()`.
 * For non-fatal errors (e.g. a failed save) show a toast: `useToast().add({ title, description, color: 'air-primary-alert' })`.
+
+## Client time application
+
+`PhoneWorkspace.vue` initializes the iframe via `useAppInit` and reads customers with `utils/customerContext.ts`; `PhoneResult.vue` renders phone details and clocks. Backend lookups go through `useApiStore.lookupPhone`. If the backend explicitly reports a missing installation (401 with the known error), `installationRecovery.ts` routes administrators to `/install` in the same iframe and shows an instruction to other employees; other auth failures remain errors. The index renders the workspace; `handler/client-info.client.vue` embeds it. The former deal demo path remains a compatibility alias. `/demo` is a public fixed example that skips B24 initialization and never calls the protected API.
+
+The installer registers the supported codes returned by `placement.list` (CRM lead/contact/company/deal/dynamic detail tabs and CALL_CARD); it no longer registers a demo custom field. Reinstallation unbinds exact existing handler URLs before rebinding. New SPA types require rerunning the installer. `server/routes/install.post.ts` redirects Node installation POSTs into the iframe UI; `server/api/[...path].ts` proxies API requests in production. Guide: `instructions/client-time.md`.
+
+New phone UI messages are Russian and English; other starter locales explicitly contain English fallback copy until translated. All locales keep matching keys.
 
 ## Routing and placements
 

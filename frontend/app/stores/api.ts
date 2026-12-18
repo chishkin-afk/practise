@@ -1,3 +1,4 @@
+import type { PhoneInfo } from '#shared/types/phone'
 import type { B24Frame } from '@bitrix24/b24jssdk'
 import { withoutTrailingSlash } from 'ufo'
 
@@ -60,6 +61,17 @@ export const useApiStore = defineStore(
       })
     }
 
+    const lookupPhone = async (phone: string): Promise<PhoneInfo> => {
+      try {
+        return await $api('/api/phone/lookup', { method: 'POST', headers: authHeaders(), body: { phone } })
+      } catch (error: unknown) {
+        // Refresh once after the one-hour JWT expires while the card remains open.
+        if ((error as { statusCode?: number }).statusCode !== 401) throw error
+        await reinitToken()
+        return await $api('/api/phone/lookup', { method: 'POST', headers: authHeaders(), body: { phone } })
+      }
+    }
+
     const postInstall = async (data: Record<string, unknown>): Promise<Record<string, unknown>> => {
       return await $api('/api/install', {
         method: 'POST',
@@ -96,11 +108,7 @@ export const useApiStore = defineStore(
         throw new Error('useApiStore: call init($b24) before reinitToken()')
       }
 
-      const authData = $b24.auth.getAuthData()
-
-      if(authData === false) {
-        throw new Error('Some problem with auth. See App logic')
-      }
+      const authData = $b24.auth.getAuthData() || await $b24.auth.refreshAuth()
 
       const user = useUserStore()
       const appSettings = useAppSettingsStore()
@@ -129,6 +137,7 @@ export const useApiStore = defineStore(
       init,
       getEnum,
       getList,
+      lookupPhone,
       postInstall,
       telemetryTest,
     }

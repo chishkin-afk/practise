@@ -13,13 +13,17 @@ The Node.js backend runs on **Node 24** with **Express 5** (ES modules, `pnpm` 1
 
 ### Key Files
 
-* `backends/node/api/app.js`: `createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl, oauthServers, logger })` — all routes, dependencies injected (tests pass fakes). Public: `/api/health`, `/api/install`, `/api/getToken`, `/api/app-events/`; under JWT: `/api/enum`, `/api/list`.
+* `backends/node/api/app.js`: `createApp({ accounts, clientId, jwtSecret, appUrl, fetchImpl, oauthServers, logger, phoneLookup })` — all routes, dependencies injected (tests pass fakes). Public: `/api/health`, `/api/install`, `/api/getToken`, `/api/app-events/`; under JWT: `/api/enum`, `/api/list`, `/api/phone/lookup`.
 * `backends/node/api/server.js`: Entry point — creates the DB pool (`DB_TYPE`), wires `createApp()` and calls `listen`.
 * `backends/node/api/db/accounts.js`: Repository over the shared `bitrix24account` table (`infrastructure/database/init*.sql`, same as PHP), PostgreSQL and MySQL.
 * `backends/node/api/utils/bitrix24Rest.js`: Minimal Bitrix24 REST client (`callRest`).
 * `backends/node/api/utils/verifyFrontendAuth.js`: `AUTH_ID` / `access_token` confirmation on the Bitrix24 OAuth server.
 * `backends/node/api/utils/verifyToken.js`: JWT verification middleware.
 * `backends/node/api/test/`: `pnpm test` (`node --test`) — `verifyFrontendAuth.test.js`, `app.test.js` (full lifecycle over HTTP), `accounts.db.test.js` (real DBs when `TEST_PG_URL` / `TEST_MYSQL_URL` are set, skipped otherwise).
+
+## Client time application
+
+This checkout implements the Client time app on Node.js only. See `instructions/client-time.md` for setup, scope and verification. `services/phoneInfo.js` uses `libphonenumber-js/max` and `countries-and-timezones` offline; Russian numbers are enriched by the free fixed ChtoData endpoint (`https://chtodata.ru/api/v1/clean/phone`) by default, with no API keys. `PHONE_ENRICHMENT_ENABLED=false` disables external requests; old DaData keys are ignored. Non-Russian numbers stay offline. Provider data is approximate numbering allocation data, not current location or a carrier confirmed after porting. Failed requests retain offline data, with a five-second timeout and no redirects. A failed request logs only allowlisted diagnostic fields (reason, HTTP status, network code, elapsed time); never log the input, raw exception, provider payload or credentials. Never infer a unique timezone for a multi-zone country or claim that a number was ported. `POST /api/phone/lookup` requires JWT, accepts `{ phone: string }`, returns normalized metadata and explicit source/status fields, is limited to 60 calls/minute/portal/process, and must not store or log phone inputs. The factory accepts an injected `phoneLookup` for HTTP tests. CRM records are read by the frontend SDK as the current employee, not with the installer's token.
 
 ## Creating API Endpoints
 

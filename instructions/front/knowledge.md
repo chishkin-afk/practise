@@ -118,10 +118,12 @@ import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 
 Приложение в базовом виде содержит примеры реализации некоторых страниц в папке `pages/`:
 
-- index.client.vue — главная страница приложения
+- index.client.vue — проверка номера («Время клиента»); PhoneWorkspace и PhoneResult — интерфейс приложения
+- demo.client.vue — фиксированный предпросмотр без авторизации Битрикс24
+- handler/client-info.client.vue — общий виджет сведений о клиенте
 - install.client.vue — страница установки приложения
 - slider/app-options.client.vue — страница настроек приложения в слайдере
-- handler/placement-crm-deal-detail-tab.client.vue — пример страницы для встройки в карточку сделки
+- handler/placement-crm-deal-detail-tab.client.vue — совместимый старый адрес виджета (теперь показывает PhoneWorkspace)
 - handler/uf.demo.client.vue — пример страницы для встройки пользовательского типа поля
 - handler/background-some-problem.client.vue — страница `errorHandlerUrl` для встройки (показывается Bitrix24 при ошибке обработчика)
 - telemetry-test.client.vue — демо телеметрии (пункт бокового меню при `NUXT_PUBLIC_TELEMETRY_ENABLED=true`)
@@ -212,7 +214,7 @@ onUnmounted(() => {
 Правила:
 
 - `$b24` доступен только после `await $initializeB24Frame()` (в `onMounted`; `install.client.vue` использует top-level `await`).
-- `install.client.vue` вызывает только `initLang` (JWT до установки нет) и по шагам выполняет: batch `app.info`/`profile`/`userfieldtype.list`/`placement.get` → `placement.bind` (`CRM_DEAL_DETAIL_TAB`, handler `${appUrl}/handler/placement-crm-deal-detail-tab`) → `userfieldtype.add|update` → `apiStore.postInstall()` → `$b24.installFinish()`. Новые встройки регистрируйте новым шагом там же, а страницу-обработчик кладите в `pages/handler/`.
+- `install.client.vue` вызывает только `initLang` (JWT до установки нет) и по шагам выполняет: batch `app.info`/`profile`/`placement.get` → `placement.list` → `placement.bind` для доступных CRM-вкладок и CALL_CARD, handler `${appUrl}/handler/client-info` (демо-поле больше не регистрируется) → `apiStore.postInstall()` → `$b24.installFinish()`. Новые встройки регистрируйте новым шагом там же, а страницу-обработчик кладите в `pages/handler/`.
 - Глобальный middleware `middleware/01.app.page.or.slider.global.ts` инициализирует фрейм на каждой навигации и при `$b24.placement.options.place === 'app-options'` перенаправляет на `/slider/app-options`. Новые слайдеры: добавьте соответствие `place` → маршрут там и открывайте их через `$b24.slider.openSliderAppPage({ place: '…', bx24_width: 650 })`.
 - Фатальные ошибки инициализации — `processErrorGlobal(error)`; восстановимые (неудачное сохранение) — `useToast().add({ title, description, color: 'air-primary-alert' })` + `$logger.error('…', { error })`.
 - Встройки подгоняют высоту фрейма: `$b24.parent.fitWindow()` / `$b24.parent.resizeWindowAuto()`.

@@ -16,7 +16,7 @@ const baseDir = '/'
 const SKIP_B24_PREFIXES = [`${baseDir}eula`, `${baseDir}render`]
 
 function isSkipB24(toPath: string): boolean {
-  return SKIP_B24_PREFIXES.some(prefix => toPath.startsWith(prefix))
+  return toPath === '/demo' || SKIP_B24_PREFIXES.some(prefix => toPath.startsWith(prefix))
 }
 
 export default defineNuxtRouteMiddleware(async (
